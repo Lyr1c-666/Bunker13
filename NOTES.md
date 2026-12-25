@@ -53,6 +53,7 @@
 - 2026-12-25 风格切换：用户觉得暗色精修版视觉差别不够，整站改为 EduAIGuard 式浅色蓝白卡片面（`src/theme-light.css`）：`#F8FAFC` 底、白卡片、`#2563EB` 蓝主操作、圆角与柔和阴影；琥珀色保留在品牌徽标、暗色海报和宣传片。桌面端与在线页随源码重建。
 - 2026-12-25 耳机/头盔兼容：从 `json.tarkov.dev/regular/items` 抓取当前物品数据，按 `BlocksEarpiece` / `blocksHeadphones` 与双向 `ConflictingItems` 生成 `src/data/compat.json`；抽卡改为在同一头盔的兼容耳机里抽，安全帽等 0 兼容头盔的耳机槽显示“无法佩戴”。新增兼容性单测与空耳机配装码往返测试。生成脚本：`scripts/build-compat.mjs`。
 - 2026-12-25 宣传片浅色版：新增 `promo/light.css` 与 `?theme=light` 主题分支，将同一套 52.8s 时间轴重绘为当前 UI 的浅色蓝白白卡片风格；输出 `Bunker13-promo-light-1080p.mp4` 与 `Bunker13-promo-light-cover.jpg`。旧暗色版 `Bunker13-promo-1080p.mp4` 保留。
+- 2026-12-25 GitHub Pages：创建 `gh-pages` 分支，放入 `dist-online/index.html`、`favicon.svg`、`.nojekyll`；启用 Pages 从该分支发布，主地址 `https://lyr1c-666.github.io/Bunker13/`。BrewPage 留作镜像。
 
 ## 范围决定（2026-12-25）
 

@@ -33,9 +33,11 @@
 
 ### 网页版
 
-在线地址（可直接发送给队友，免费托管有效期至 2027-01-24）：
+GitHub Pages（推荐，长期地址）：
 
-**https://yxdqaivtx9.brewpage.app/**
+**https://lyr1c-666.github.io/Bunker13/**
+
+BrewPage 镜像（免费托管有效期至 2027-01-24）：**https://yxdqaivtx9.brewpage.app/**
 
 在线版是 224px 内嵌图标的单文件页面，适合手机/分享；本地 `dist/` 仍保留 512px 清晰图标。
 
@@ -43,7 +45,7 @@
 
 直接双击 `dist/index.html` 即可使用（单文件 HTML，物品图片在 `dist/items/`，请保持整个 `dist` 文件夹完整）。
 
-公开发布时，把 `dist` 文件夹上传到静态托管即可，推荐 **Cloudflare Pages**（免费静态资源不按请求/带宽收费；注意它的文件数量和构建次数限制，本项目远低于上限）。也可以传 GitHub Pages 作为备用。
+GitHub Pages 从 `gh-pages` 分支发布；`main` 只保存源码和文档。重新构建网页后，把 `dist-online/index.html` 和 `favicon.svg` 更新到 `gh-pages` 分支即可更新线上版本。
 
 分享链接仅在 `http(s)` 网站模式下出现；本地 `file://` 打开时用配装码手动分享。
 
