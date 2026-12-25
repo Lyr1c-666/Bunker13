@@ -1,0 +1,65 @@
+{
+  "name": "bunker13",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bunker 13 — 塔科夫军械轮盘（非官方玩家自制工具）",
+  "author": "Bunker 13 fan project",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "data": "node scripts/build-data.mjs",
+    "desktop": "electron .",
+    "desktop:pack": "electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "io.bunker13.armory",
+    "productName": "Bunker 13",
+    "copyright": "Non-official Escape from Tarkov fan project",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Bunker13-${version}-portable.exe"
+    },
+    "compression": "normal"
+  },
+  "dependencies": {
+    "html2canvas": "1.4.1",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "electron": "43.3.0",
+    "electron-builder": "26.18.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "5.1.2"
+  }
+}

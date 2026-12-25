@@ -1,0 +1,75 @@
+{
+  "source": "https://tarkov.dev",
+  "api": "https://json.tarkov.dev/regular/items + item icons from assets.tarkov.dev",
+  "fetchedAt": "2026-12-25T10:21:16.661Z",
+  "dataset": "tarkov-dev-regular-5462-2026-12-25",
+  "versionSeed": "15823:483",
+  "total": 483,
+  "counts": {
+    "weapon": {
+      "total": 131,
+      "tiers": [
+        45,
+        43,
+        43
+      ]
+    },
+    "sidearm": {
+      "total": 31,
+      "tiers": [
+        11,
+        10,
+        10
+      ]
+    },
+    "plate": {
+      "total": 59,
+      "tiers": [
+        21,
+        19,
+        19
+      ]
+    },
+    "backpack": {
+      "total": 47,
+      "tiers": [
+        17,
+        15,
+        15
+      ]
+    },
+    "armor": {
+      "total": 49,
+      "tiers": [
+        18,
+        16,
+        15
+      ]
+    },
+    "helmet": {
+      "total": 92,
+      "tiers": [
+        31,
+        39,
+        22
+      ]
+    },
+    "headset": {
+      "total": 28,
+      "tiers": [
+        14,
+        5,
+        9
+      ]
+    },
+    "rig": {
+      "total": 46,
+      "tiers": [
+        18,
+        14,
+        14
+      ]
+    }
+  },
+  "note": "Non-official fan tool. Item names and original icons belong to Battlestate Games / Escape from Tarkov; data via tarkov.dev."
+}

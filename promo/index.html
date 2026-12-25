@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920, initial-scale=1">
+  <title>Bunker 13 — Promo Reel</title>
+  <link rel="stylesheet" href="./promo.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="starfield" width="1920" height="1080"></canvas>
+  <div class="bg-grid" id="bgGrid"></div>
+  <div class="redwash" id="redwash"></div>
+
+  <div id="core" aria-hidden="true">
+    <div class="core-halo"></div>
+    <div class="core-beam beam-h"></div>
+    <div class="core-beam beam-v"></div>
+    <div class="ring ring-a"></div>
+    <div class="ring ring-b"></div>
+    <div class="ring ring-c"></div>
+    <div class="ring ring-d"></div>
+    <div class="core-sweep"></div>
+    <svg class="core-star" viewBox="0 0 400 400">
+      <defs>
+        <radialGradient id="starCore" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fffdf2"/>
+          <stop offset="14%" stop-color="#fff0c8"/>
+          <stop offset="42%" stop-color="#f5bd68"/>
+          <stop offset="100%" stop-color="#c57a2b"/>
+        </radialGradient>
+      </defs>
+      <path d="M200 8 C 208 118 282 192 392 200 C 282 208 208 282 200 392 C 192 282 118 208 8 200 C 118 192 192 118 200 8 Z" fill="url(#starCore)"/>
+      <path d="M200 80 C 205 148 252 195 320 200 C 252 205 205 252 200 320 C 195 252 148 205 80 200 C 148 195 195 148 200 80 Z" fill="#fff8e6" opacity=".65"/>
+      <circle cx="200" cy="200" r="24" fill="#ffffff"/>
+    </svg>
+    <div class="core-label core-label-top">TARGET // EFT</div>
+    <div class="core-label core-label-bottom">SIGNAL · 13 · STABLE</div>
+  </div>
+
+  <div class="hud-frame" aria-hidden="true">
+    <span class="corner corner-tl"></span>
+    <span class="corner corner-tr"></span>
+    <span class="corner corner-bl"></span>
+    <span class="corner corner-br"></span>
+    <div class="hud-top">
+      <div class="hud-brand">
+        <img src="./assets/favicon.svg" alt="">
+        <div><strong>BUNKER 13</strong><span>塔科夫军械轮盘</span></div>
+      </div>
+      <div class="hud-meta">NON-OFFICIAL FAN TOOL<br>ESCAPE FROM TARKOV</div>
+    </div>
+    <div class="hud-bottom">
+      <div class="hud-line"><div class="hud-line-fill" id="progressFill"></div><i class="hud-line-dot" id="progressDot"></i></div>
+      <div class="hud-bottom-row">
+        <span id="chapterLabel">00 / PRE-RAID</span>
+        <span>BUNKER 13 // TARKOV LOADOUT ROULETTE</span>
+        <span id="timeLabel">00:00 / 00:52</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 00 / cold open -->
+  <section class="scene" id="s1">
+    <div class="kicker s1-kicker" id="s1k">00 / PRE-RAID</div>
+    <div class="serif s1-line1" id="s1a">在战局开始之前，</div>
+    <div class="serif s1-line2" id="s1b">先让<span class="amber">运气</span>，替你选。</div>
+    <div class="mono s1-en" id="s1c">BEFORE THE RAID, LET THE ROULETTE DECIDE.</div>
+  </section>
+
+  <!-- 01 / brand -->
+  <section class="scene" id="s2">
+    <div class="kicker s2-kicker" id="s2k">00 / BUNKER</div>
+    <div class="brand-title" id="s2title"><span class="brand-word">BUNKER</span><span class="brand-num">13</span></div>
+    <div class="brand-sub" id="s2sub">塔科夫军械轮盘</div>
+    <div class="brand-en" id="s2en">TARKOV LOADOUT ROULETTE</div>
+    <div class="brand-tag serif" id="s2tag">抽到什么，<span class="amber">就穿什么。</span></div>
+    <div class="brand-foot mono" id="s2foot">NON-OFFICIAL FAN TOOL / 17 DOSSIERS / 36 CHALLENGES</div>
+  </section>
+
+  <!-- 02 / arsenal -->
+  <section class="scene" id="s3">
+    <div class="kicker s3-kicker" id="s3k">01 / ARSENAL</div>
+    <div class="serif headline s3-h" id="s3h">都是真家伙。</div>
+    <div class="lede s3-p" id="s3p">从主武器到耳机，<br><span class="amber">没有一张占位图。</span></div>
+    <div class="stats" id="s3stats">
+      <div class="stat"><b><span data-count="483">0</span></b><span>真实物品</span></div>
+      <div class="stat"><b><span data-count="17">0</span></b><span>行动档案</span></div>
+      <div class="stat"><b><span data-count="36">0</span></b><span>挑战卡</span></div>
+      <div class="stat"><b><span data-count="12">0</span></b><span>隐藏挑战</span></div>
+    </div>
+    <div class="caption s3-cap mono" id="s3cap">REAL ITEMS / TARKOV.DEV / 8 POOLS</div>
+    <div class="fan-wrap" id="s3cards">
+      <div class="fan-card fan-1">
+        <div class="fan-no">01</div>
+        <img src="./assets/items/5e870397991fd70db46995c8.webp" alt="">
+        <strong>590A1</strong><span>霰弹枪</span>
+      </div>
+      <div class="fan-card fan-2">
+        <div class="fan-no">02</div>
+        <img src="./assets/items/69c26fa8add25b3623091e89.webp" alt="">
+        <strong>ACHHC</strong><span>头盔</span>
+      </div>
+      <div class="fan-card fan-3">
+        <div class="fan-no">03</div>
+        <img src="./assets/items/6a7d896ea38adecfcb0c6cbd.webp" alt="">
+        <strong>PLATEminus V2</strong><span>防弹衣</span>
+      </div>
+      <div class="fan-card fan-4">
+        <div class="fan-no">04</div>
+        <img src="./assets/items/5c0e774286f77468413cc5b2.webp" alt="">
+        <strong>Blackjack 50</strong><span>背包</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / roulette -->
+  <section class="scene" id="s4">
+    <div class="kicker s4-kicker" id="s4k">02 / ROULETTE</div>
+    <div class="serif headline s4-h" id="s4h">拉一下摇杆。</div>
+    <div class="lede s4-p" id="s4p">七件配装，一张挑战卡。<br>剩下的，交给<span class="amber">运气</span>。</div>
+    <div class="mini-challenge" id="s4challenge">
+      <div class="file-tag">HIDDEN FILE / 隐藏挑战</div>
+      <div class="mc-title serif">最远撤离</div>
+      <div class="mc-rule">本局必须从距离你当前位置最远的可用撤离点撤离。</div>
+      <div class="mc-foot mono">HIDDEN CHALLENGE · FAIL = 2 TICKETS</div>
+    </div>
+    <div class="console" id="s4panel">
+      <div class="console-top"><span>BUNKER 13 // ROULETTE</span><span class="console-status" id="consoleStatus">READY</span></div>
+      <div class="console-body">
+        <div class="reels" id="reels"></div>
+        <div class="promo-lever">
+          <div class="promo-lever-track"><div class="promo-knob" id="promoKnob"><span>13</span></div></div>
+          <div class="promo-lever-label">PULL</div>
+        </div>
+      </div>
+      <div class="console-foot"><span id="consoleStyle">SHOTGUNNER / 霰弹清场</span><span>7 SLOTS · 1 CHALLENGE</span></div>
+    </div>
+  </section>
+
+  <!-- 04 / consequence -->
+  <section class="scene" id="s5">
+    <div class="kicker s5-kicker" id="s5k">03 / CONSEQUENCE</div>
+    <div class="serif headline s5-h" id="s5h1">运气不好？</div>
+    <div class="serif headline s5-h s5-h2" id="s5h2">还有<span class="amber">罚单</span>。</div>
+    <div class="lede s5-p" id="s5p">挑战失败，抽罚单。<br>常规 <span class="amber">1</span> 张，隐藏 <span class="red">2</span> 张。</div>
+    <div class="s5-hidden" id="s5hidden">
+      <div class="file-tag">HIDDEN CHALLENGE / 最远撤离</div>
+      <div class="s5-hidden-rule">本局必须从距离你当前位置最远的可用撤离点撤离。</div>
+    </div>
+    <div class="penalty-cards" id="s5cards">
+      <div class="penalty-card pc-1" id="pc1">
+        <div class="pc-top mono">NEXT RAID / 01</div>
+        <div class="pc-title serif">手滑</div>
+        <div class="pc-rule">下一局最多携带 1 个备用弹匣<br>（不含枪内弹匣）。</div>
+        <div class="pc-mark">B13</div>
+      </div>
+      <div class="penalty-card pc-2" id="pc2">
+        <div class="pc-top mono">NEXT RAID / 02</div>
+        <div class="pc-title serif">进贡</div>
+        <div class="pc-rule">下一局撤离前，丢掉背包里<br>1 件战利品，交给队友捡取。</div>
+        <div class="pc-mark">B13</div>
+      </div>
+    </div>
+    <div class="caption s5-cap mono" id="s5cap">11 TICKETS IN THE POOL / NEXT RAID, AGAIN</div>
+  </section>
+
+  <!-- 05 / squad -->
+  <section class="scene" id="s6">
+    <div class="kicker s6-kicker" id="s6k">04 / SQUAD</div>
+    <div class="serif headline s6-h" id="s6h">把这局的运气，<br><span class="amber">发给队友。</span></div>
+    <div class="lede s6-p" id="s6p">配装码 · 分享链接 · 海报。<br>打开就能抽，不用注册。</div>
+    <div class="code-card" id="s6code">
+      <div class="code-top mono"><span>LOADOUT CODE</span><span>B13 / 7 SLOTS</span></div>
+      <code id="promoCode">B13-1-YWWH-3-N-64,152,386,315,478,231,423-32-FDD23A0D</code>
+      <div class="code-actions"><span>复制配装码</span><span>分享链接</span><span>生成海报</span></div>
+    </div>
+    <div class="mini-poster" id="s6poster">
+      <div class="mp-head"><span class="mp-mark">B13</span><span class="mono">行动档案 / DOSSIER</span></div>
+      <div class="mp-title">霰弹清场</div>
+      <div class="mp-sub mono">SHOTGUNNER / 霰弹清场</div>
+      <div class="mp-items" id="mpItems"></div>
+      <div class="mp-challenge"><span>最远撤离</span><small>本局必须从最远的撤离点撤离</small></div>
+      <div class="mp-foot">BUNKER 13 · 塔科夫军械轮盘</div>
+    </div>
+    <div class="s6-chips mono" id="s6chips"><span>网页版</span><span>桌面版</span><span>打开即玩</span></div>
+  </section>
+
+  <!-- 06 / dossiers -->
+  <section class="scene" id="s7">
+    <div class="kicker s7-kicker" id="s7k">05 / DOSSIERS</div>
+    <div class="serif headline s7-h" id="s7h">今天，想怎么打？</div>
+    <div class="lede s7-p" id="s7p">17 份行动档案。<br>从轻装侦察，到<span class="amber">雷霆配装</span>。</div>
+    <div class="dossier-wall" id="dossierWall"></div>
+    <div class="s7-note mono" id="s7note">PICK A DOSSIER / PULL THE LEVER / LET THE RAID DECIDE</div>
+  </section>
+
+  <!-- 07 / challenges -->
+  <section class="scene" id="s7b">
+    <div class="kicker s7b-kicker" id="s7bk">06 / CHALLENGES</div>
+    <div class="serif headline s7b-h" id="s7bh">36 张挑战卡。</div>
+    <div class="lede s7b-p" id="s7bp">24 常规 + <span class="red">12 隐藏</span>。<br>每一把，都不一样。</div>
+    <div class="challenge-cards" id="s7bcards">
+      <div class="challenge-card cc-1">
+        <div class="cc-top mono"><span>火力 / FIREPOWER</span><span>FILE 01</span></div>
+        <div class="cc-title serif">只信主武器</div>
+        <div class="cc-rule">本局不得切出副武器；它只能待在枪套里。</div>
+        <div class="cc-tag mono">普通挑战</div>
+      </div>
+      <div class="challenge-card cc-2 hidden">
+        <div class="cc-top mono"><span>纪律 / DISCIPLINE</span><span>HIDDEN FILE</span></div>
+        <div class="cc-title serif">负重前行</div>
+        <div class="cc-rule">本局撤离时，你的负重必须超过 50 kg。</div>
+        <div class="cc-tag mono">隐藏挑战</div>
+      </div>
+      <div class="challenge-card cc-3 hidden">
+        <div class="cc-top mono"><span>纪律 / DISCIPLINE</span><span>HIDDEN FILE</span></div>
+        <div class="cc-title serif">最远撤离</div>
+        <div class="cc-rule">本局必须从距离你当前位置最远的可用撤离点撤离。</div>
+        <div class="cc-tag mono">隐藏挑战</div>
+      </div>
+    </div>
+    <div class="s7b-foot mono" id="s7bfoot">DRAWN AT 12% HIDDEN CHANCE / FAIL = 2 TICKETS</div>
+  </section>
+
+  <!-- 08 / finale -->
+  <section class="scene" id="s8">
+    <div class="final-pre serif" id="s8pre">下一局，</div>
+    <div class="final-line serif" id="s8line">交给<span class="amber">运气</span>。</div>
+    <div class="final-brand" id="s8brand">
+      <img src="./assets/favicon.svg" alt="">
+      <div class="brand-title"><span class="brand-word">BUNKER</span><span class="brand-num">13</span></div>
+    </div>
+    <div class="final-sub" id="s8sub">塔科夫军械轮盘</div>
+    <div class="final-tag serif" id="s8tag">抽到什么，就穿什么。</div>
+    <div class="final-cta" id="s8cta">网页版已上线 · 桌面版便携</div>
+    <div class="final-disclaimer mono" id="s8dis">非官方玩家自制工具 · 与 Battlestate Games 无关</div>
+  </section>
+
+  <div class="flash" id="flash"></div>
+  <div class="grain" id="grain"></div>
+  <div class="vignette"></div>
+  <div class="blackout" id="blackout"></div>
+</div>
+<script src="./promo.js"></script>
+</body>
+</html>

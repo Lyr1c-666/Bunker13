@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# generated build output
+dist/
+dist-online/
+release/
+Bunker13-1.0.0-web/
+*.zip
+
+# local / private work
+_private/
+_tmp/
+_preview/
+preview/
+scripts/.cache/
+
+# generated promo review artifacts
+promo/snaps/
+promo/review/
+promo/promo-score.wav
+
+# OS / editor / local config
+.DS_Store
+Thumbs.db
+*.log
+*.tsbuildinfo
+.env
+.env.*
