@@ -133,6 +133,7 @@ body { color: var(--cream); font-family: var(--sans); -webkit-font-smoothing: an
   filter: drop-shadow(0 0 26px rgba(255, 220, 160, 0.7)) drop-shadow(0 0 90px rgba(239, 181, 95, 0.36));
   will-change: transform, opacity;
 }
+.core-card { display: none; }
 .core-label {
   position: absolute;
   left: 50%;

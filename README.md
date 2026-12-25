@@ -4,9 +4,10 @@
 
 ## 宣传视频
 
-- 成片：[Bunker13-promo-1080p.mp4](./Bunker13-promo-1080p.mp4)（1920×1080 / 30 fps / 52.8 秒，含原创配乐与音效）
-- 封面：[Bunker13-promo-cover.jpg](./Bunker13-promo-cover.jpg)
-- 风格：参考 DeepSeek 代码演出类宣传片的暗场光束、衬线大字、HUD 与节拍转场，转为 Bunker 13 的琥珀 / 军绿视觉。
+- 浅色版（当前 UI 风格，推荐）：[Bunker13-promo-light-1080p.mp4](./Bunker13-promo-light-1080p.mp4)（1920×1080 / 30 fps / 52.8 秒，含原创配乐与音效）
+- 浅色版封面：[Bunker13-promo-light-cover.jpg](./Bunker13-promo-light-cover.jpg)
+- 旧暗色版：[Bunker13-promo-1080p.mp4](./Bunker13-promo-1080p.mp4) / 封面：[Bunker13-promo-cover.jpg](./Bunker13-promo-cover.jpg)
+- 风格：浅色版匹配当前浅色蓝白档案 UI——白卡片、圆角、蓝色主操作、衬线大字和浅蓝 HUD；旧版保留暗场琥珀视觉。
 - 配乐为原创合成器 / 鼓组 / 音效，不含参考视频音频或外部采样；制作源码在 `promo/`。
 
 > 与 Battlestate Games 无关；不商用。物品名称、描述与原版图标来自 Escape from Tarkov（通过 tarkov.dev 数据接口获取）。
@@ -24,7 +25,7 @@
 - **操作音效**：拉杆、滚轮、揭晓、隐藏挑战提示音；右上角一键静音并记住设置。没有 BGM、没有旁白。
 - 配装不再抽取医疗品；医疗品只会作为部分挑战/罚单（OBD 针剂）的文字条款出现。
 - **自适应**：桌面浏览器、手机浏览器和 Windows 桌面端。
-- **界面**：浅色蓝白档案 / 仪表盘风格（slate 底、白卡片、蓝色主操作、衬线标题），保留雷达 HUD 与粘性顶栏；海报导出和宣传片仍是暗色琥珀视觉。部分组件参考了 [Uiverse Galaxy](https://github.com/uiverse-io/galaxy)（MIT），详见 `CREDITS.md`。
+- **界面**：浅色蓝白档案 / 仪表盘风格（slate 底、白卡片、蓝色主操作、衬线标题），保留雷达 HUD 与粘性顶栏；海报导出仍是暗色琥珀视觉，宣传片已同步浅色版。部分组件参考了 [Uiverse Galaxy](https://github.com/uiverse-io/galaxy)（MIT），详见 `CREDITS.md`。
 - 界面做了一轮 AI 审美检查：参考 Taste Skill 的排版/层次原则，并用 Impeccable 检测器清掉了侧边条、彩色辉光阴影、重复条纹等通用 AI 页面痕迹。
 - 设计系统精修：参考 EduAIGuard 的令牌、组件状态和指标卡层级，补了语义 token、粘性顶栏、衬线标题/档案头、指标卡、跳过导航、键盘焦点环、`aria-pressed` / `aria-busy` / `aria-live`。
 

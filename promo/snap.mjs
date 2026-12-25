@@ -5,12 +5,13 @@ import { spawn } from 'node:child_process';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
-const outDir = path.join(__dirname, 'snaps');
+const theme = process.env.PROMO_THEME || 'dark';
+const outDir = process.env.PROMO_SNAP_DIR ? path.resolve(process.env.PROMO_SNAP_DIR) : path.join(__dirname, 'snaps');
 fs.mkdirSync(outDir, { recursive: true });
 const port = Number(process.env.PROMO_CDP_PORT || 9340);
 const times = (process.env.PROMO_TIMES || '1.5,3.8,5.8,7.5,10.8,12.6,15.9,18.9,22.6,24.6,30.3,32.5,37.4,41.4,44.4,46.6,49.0').split(',').map(Number);
 const edge = process.env.EDGE_PATH || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-const profile = path.join(process.env.TEMP || '.', 'bunker13-promo-snap');
+const profile = path.join(process.env.TEMP || '.', `bunker13-promo-${theme}-snap`);
 
 let proc;
 try {
@@ -53,7 +54,7 @@ const ev = async (expression) => {
 await send('Page.enable');
 await send('Runtime.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
-const url = 'file:///' + path.join(__dirname, 'index.html').replace(/\\/g, '/');
+const url = 'file:///' + path.join(__dirname, 'index.html').replace(/\\/g, '/') + (theme === 'light' ? '?theme=light' : '');
 await send('Page.navigate', { url });
 for (let i = 0; i < 100; i++) {
   await new Promise(r => setTimeout(r, 200));

@@ -8,9 +8,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 const fps = Number(process.env.PROMO_FPS || 30);
 const port = Number(process.env.PROMO_CDP_PORT || 9341);
+const theme = process.env.PROMO_THEME || 'dark';
 const edge = process.env.EDGE_PATH || 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
-const profile = path.join(process.env.TEMP || '.', 'bunker13-promo-render');
-const frameDir = path.join(process.env.TEMP || '.', 'bunker13-promo-frames');
+const profile = path.join(process.env.TEMP || '.', `bunker13-promo-${theme}-render`);
+const frameDir = process.env.PROMO_FRAME_DIR
+  ? path.resolve(process.env.PROMO_FRAME_DIR)
+  : path.join(process.env.TEMP || '.', 'bunker13-promo-frames');
 fs.mkdirSync(frameDir, { recursive: true });
 const limit = Number(process.env.PROMO_LIMIT || 0);
 
@@ -67,7 +70,7 @@ const evaluate = async (expression) => {
 await send('Page.enable');
 await send('Runtime.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
-const url = 'file:///' + path.join(__dirname, 'index.html').replace(/\\/g, '/');
+const url = 'file:///' + path.join(__dirname, 'index.html').replace(/\\/g, '/') + (theme === 'light' ? '?theme=light' : '');
 await send('Page.navigate', { url });
 for (let i = 0; i < 150; i++) {
   await new Promise(r => setTimeout(r, 200));

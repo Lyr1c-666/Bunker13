@@ -3,6 +3,8 @@
 
 const DURATION = 52.8;
 let t = 0;
+const LIGHT = new URLSearchParams(window.location.search).get('theme') === 'light';
+if (LIGHT) document.documentElement.classList.add('theme-light');
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -117,6 +119,7 @@ const STARS = Array.from({ length: 210 }, () => ({
 
 function drawStars(t) {
   ctx.clearRect(0, 0, 1920, 1080);
+  if (LIGHT) return;
   ctx.globalCompositeOperation = 'lighter';
   for (const s of STARS) {
     const x = ((s.x + s.vx * t) % 1920 + 1920) % 1920;
@@ -227,6 +230,17 @@ const FLASH_EVENTS = [
   { t: 39.6, s: 0.26, d: 0.07, c: '#ffe9c2' },
   { t: 43.2, s: 0.62, d: 0.12, c: '#ffe8bd' },
 ];
+const LIGHT_FLASH = {
+  4.8: '#e6f0ff',
+  9.6: '#e8f2ff',
+  14.4: '#e8f2ff',
+  17.8: '#e8f2ff',
+  21.6: '#ffe8ee',
+  28.8: '#e8f2ff',
+  36.0: '#e8f2ff',
+  39.6: '#e8f2ff',
+  43.2: '#e6f0ff',
+};
 const flashEl = $('#flash');
 const blackoutEl = $('#blackout');
 const redwashEl = $('#redwash');
@@ -243,7 +257,7 @@ function renderPromo(time) {
 
   // background ------------------------------------------------
   drawStars(t);
-  bgGrid.style.opacity = (0.22 + 0.06 * Math.sin(t * 0.4)).toFixed(3);
+  bgGrid.style.opacity = ((LIGHT ? 0.52 : 0.22) + 0.06 * Math.sin(t * 0.4)).toFixed(3);
   grainEl.style.backgroundPosition = `${Math.floor(t * 11) % 512}px ${Math.floor(t * 17) % 512}px`;
   redwashEl.style.opacity = (t >= 21.6 && t < 28.8 ? 0.28 : 0).toFixed(3);
 
@@ -253,7 +267,8 @@ function renderPromo(time) {
   coreEl.style.left = `${c.x.toFixed(2)}px`;
   coreEl.style.top = `${c.y.toFixed(2)}px`;
   coreEl.style.transform = `translate(-50%, -50%) scale(${c.s.toFixed(4)})`;
-  coreEl.style.opacity = clamp(c.a * (1 + kick * 0.13)).toFixed(3);
+  const coreAlpha = LIGHT && t >= 43.2 ? c.a * 0.30 : c.a;
+  coreEl.style.opacity = clamp(coreAlpha * (1 + kick * 0.13)).toFixed(3);
   starEl.style.transform = `scale(${(1 + kick * 0.045).toFixed(4)}) rotate(${(t * 0.8).toFixed(2)}deg)`;
   ringEls.a.style.transform = `rotate(${(t * 9).toFixed(2)}deg)`;
   ringEls.b.style.transform = `rotate(${(-t * 13).toFixed(2)}deg)`;
@@ -286,10 +301,10 @@ function renderPromo(time) {
   let fc = '#ffe9c2';
   for (const e of FLASH_EVENTS) if (t >= e.t && t < e.t + 0.8) {
     const v = e.s * Math.exp(-(t - e.t) / e.d);
-    if (v > f) { f = v; fc = e.c; }
+    if (v > f) { f = v; fc = LIGHT ? (LIGHT_FLASH[e.t] || '#e8f2ff') : e.c; }
   }
   flashEl.style.background = fc;
-  flashEl.style.opacity = clamp(f).toFixed(3);
+  flashEl.style.opacity = clamp(f * (LIGHT ? 0.36 : 1)).toFixed(3);
   const fadeIn = 1 - easeOut(t / 0.85);
   const fadeOut = clamp((t - 51.85) / 0.95);
   blackoutEl.style.opacity = Math.max(fadeIn, fadeOut).toFixed(3);
@@ -355,7 +370,9 @@ function renderPromo(time) {
   $('#s4panel').style.transform = `translateY(${((1 - ePanel) * 60).toFixed(2)}px) scale(${(0.965 + 0.035 * ePanel).toFixed(4)})`;
   const consoleStatus = $('#consoleStatus');
   consoleStatus.textContent = locked ? 'LOCKED' : (spinning ? 'SPINNING…' : 'READY');
-  consoleStatus.style.color = locked ? '#ffd48a' : (spinning ? '#efb55f' : '#8f8774');
+  consoleStatus.style.color = LIGHT
+    ? (locked ? '#2563eb' : (spinning ? '#3b82f6' : '#64748b'))
+    : (locked ? '#ffd48a' : (spinning ? '#efb55f' : '#8f8774'));
   const knobPull = easeOut(clamp((t - 15.52) / 0.22)) * (1 - easeInOut(clamp((t - 17.86) / 0.36)));
   const leverTrack = $('.promo-lever-track');
   const maxTop = Math.max(20, leverTrack.clientHeight - 68);
@@ -365,29 +382,29 @@ function renderPromo(time) {
     if (locked) {
       r.img.src = imgPath(r.final);
       r.img.style.opacity = '1';
-      r.img.style.filter = 'drop-shadow(0 8px 12px rgba(0, 0, 0, 0.55))';
+      r.img.style.filter = LIGHT ? 'drop-shadow(0 8px 12px rgba(15, 23, 42, 0.14))' : 'drop-shadow(0 8px 12px rgba(0, 0, 0, 0.55))';
       r.name.style.opacity = '1';
       r.type.style.opacity = '1';
-      r.el.style.borderColor = 'rgba(239, 181, 95, 0.42)';
-      r.el.style.background = 'linear-gradient(150deg, rgba(239, 181, 95, 0.08), rgba(0, 0, 0, 0.08)), #0d110b';
+      r.el.style.borderColor = LIGHT ? 'rgba(37, 99, 235, 0.42)' : 'rgba(239, 181, 95, 0.42)';
+      r.el.style.background = LIGHT ? '#ffffff' : 'linear-gradient(150deg, rgba(239, 181, 95, 0.08), rgba(0, 0, 0, 0.08)), #0d110b';
     } else if (spinning) {
       const idx = ((spinFrame * 7 + i * 3) % r.alts.length + r.alts.length) % r.alts.length;
       const src = imgPath(r.alts[idx]);
       if (r.img.getAttribute('src') !== src) r.img.src = src;
       r.img.style.opacity = '0.86';
-      r.img.style.filter = 'blur(1.4px) brightness(0.88) drop-shadow(0 8px 12px rgba(0, 0, 0, 0.55))';
+      r.img.style.filter = LIGHT ? 'blur(1.4px) brightness(0.97) drop-shadow(0 8px 12px rgba(15, 23, 42, 0.10))' : 'blur(1.4px) brightness(0.88) drop-shadow(0 8px 12px rgba(0, 0, 0, 0.55))';
       r.name.style.opacity = '0.18';
       r.type.style.opacity = '0.18';
-      r.el.style.borderColor = 'rgba(239, 181, 95, 0.22)';
-      r.el.style.background = 'linear-gradient(150deg, rgba(239, 181, 95, 0.035), rgba(0, 0, 0, 0.08)), #0d110b';
+      r.el.style.borderColor = LIGHT ? 'rgba(37, 99, 235, 0.24)' : 'rgba(239, 181, 95, 0.22)';
+      r.el.style.background = LIGHT ? '#ffffff' : 'linear-gradient(150deg, rgba(239, 181, 95, 0.035), rgba(0, 0, 0, 0.08)), #0d110b';
     } else {
       r.img.src = imgPath(r.final);
       r.img.style.opacity = '0.32';
-      r.img.style.filter = 'blur(1.8px) brightness(0.7)';
+      r.img.style.filter = LIGHT ? 'blur(1.8px) brightness(0.97)' : 'blur(1.8px) brightness(0.7)';
       r.name.style.opacity = '0.28';
       r.type.style.opacity = '0.28';
-      r.el.style.borderColor = 'rgba(239, 181, 95, 0.16)';
-      r.el.style.background = 'linear-gradient(150deg, rgba(253, 230, 188, 0.035), rgba(0, 0, 0, 0.08)), #0d110b';
+      r.el.style.borderColor = LIGHT ? 'rgba(148, 163, 184, 0.35)' : 'rgba(239, 181, 95, 0.16)';
+      r.el.style.background = LIGHT ? '#f8fafc' : 'linear-gradient(150deg, rgba(253, 230, 188, 0.035), rgba(0, 0, 0, 0.08)), #0d110b';
     }
   });
   const pCh = clamp((t - 18.48) / 0.9);
