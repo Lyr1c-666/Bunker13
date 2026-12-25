@@ -6,8 +6,7 @@
 
 - 浅色版（当前 UI 风格，推荐）：[Bunker13-promo-light-1080p.mp4](./Bunker13-promo-light-1080p.mp4)（1920×1080 / 30 fps / 52.8 秒，含原创配乐与音效）
 - 浅色版封面：[Bunker13-promo-light-cover.jpg](./Bunker13-promo-light-cover.jpg)
-- 旧暗色版：[Bunker13-promo-1080p.mp4](./Bunker13-promo-1080p.mp4) / 封面：[Bunker13-promo-cover.jpg](./Bunker13-promo-cover.jpg)
-- 风格：浅色版匹配当前浅色蓝白档案 UI——白卡片、圆角、蓝色主操作、衬线大字和浅蓝 HUD；旧版保留暗场琥珀视觉。
+- 风格：匹配当前浅色蓝白档案 UI——白卡片、圆角、蓝色主操作、衬线大字和浅蓝 HUD。
 - 配乐为原创合成器 / 鼓组 / 音效，不含参考视频音频或外部采样；制作源码在 `promo/`。
 
 > 与 Battlestate Games 无关；不商用。物品名称、描述与原版图标来自 Escape from Tarkov（通过 tarkov.dev 数据接口获取）。

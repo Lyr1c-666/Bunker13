@@ -1,20 +1,16 @@
-# Bunker 13 Promo Reels
+# Bunker 13 Promo Reel
 
-两版 1920×1080 / 30 fps、52.8 秒的风格化宣传短片，共用同一条确定性时间轴与原创配乐：
+一个 1920×1080 / 30 fps、52.8 秒的风格化宣传短片：
 
 - 浅色版（当前 UI 风格）：`../Bunker13-promo-light-1080p.mp4`
 - 浅色版封面：`../Bunker13-promo-light-cover.jpg`
-- 旧暗色版：`../Bunker13-promo-1080p.mp4`
-- 旧暗色版封面：`../Bunker13-promo-cover.jpg`
 
-浅色版沿用当前应用的浅色蓝白档案风格：白卡片、圆角、蓝色主操作、衬线大字、浅蓝 HUD 与琥珀色品牌徽标。旧版保留暗场琥珀视觉作历史版本。
+沿用当前应用的浅色蓝白档案风格：白卡片、圆角、蓝色主操作、衬线大字、浅蓝 HUD 与琥珀色品牌徽标。
 
 ## 成片
 
 - 浅色版：`../Bunker13-promo-light-1080p.mp4`
 - 浅色版封面：`../Bunker13-promo-light-cover.jpg`
-- 旧暗色版：`../Bunker13-promo-1080p.mp4`
-- 旧暗色版封面：`../Bunker13-promo-cover.jpg`
 
 ## 制作方式
 
@@ -40,8 +36,6 @@ ffmpeg -y -framerate 30 -i "$env:TEMP\bunker13-promo-light-frames\f%05d.png" `
   -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart `
   Bunker13-promo-light-1080p.mp4
 ```
-
-暗色旧版去掉 `PROMO_THEME='light'` 并用 `promo-score.wav` 按原命令输出 `Bunker13-promo-1080p.mp4` 即可。
 
 渲染需要 Edge，配乐脚本需要 Python + NumPy，合成需要 FFmpeg。
 
