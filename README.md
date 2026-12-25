@@ -27,7 +27,6 @@
 - **界面**：浅色蓝白档案 / 仪表盘风格（slate 底、白卡片、蓝色主操作、衬线标题），保留雷达 HUD 与粘性顶栏；海报导出和宣传片仍是暗色琥珀视觉。部分组件参考了 [Uiverse Galaxy](https://github.com/uiverse-io/galaxy)（MIT），详见 `CREDITS.md`。
 - 界面做了一轮 AI 审美检查：参考 Taste Skill 的排版/层次原则，并用 Impeccable 检测器清掉了侧边条、彩色辉光阴影、重复条纹等通用 AI 页面痕迹。
 - 设计系统精修：参考 EduAIGuard 的令牌、组件状态和指标卡层级，补了语义 token、粘性顶栏、衬线标题/档案头、指标卡、跳过导航、键盘焦点环、`aria-pressed` / `aria-busy` / `aria-live`。
-- 风格切换：整站从暗色军械改为 EduAIGuard 式浅色蓝白卡片面，主色 `#2563EB`、白色圆角卡片、灰色细边与柔和阴影；Bunker 13 的琥珀只保留在品牌标记和海报。
 
 ## 运行
 
