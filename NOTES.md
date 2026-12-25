@@ -54,6 +54,7 @@
 - 2026-12-25 耳机/头盔兼容：从 `json.tarkov.dev/regular/items` 抓取当前物品数据，按 `BlocksEarpiece` / `blocksHeadphones` 与双向 `ConflictingItems` 生成 `src/data/compat.json`；抽卡改为在同一头盔的兼容耳机里抽，安全帽等 0 兼容头盔的耳机槽显示“无法佩戴”。新增兼容性单测与空耳机配装码往返测试。生成脚本：`scripts/build-compat.mjs`。
 - 2026-12-25 宣传片浅色版：新增 `promo/light.css` 与 `?theme=light` 主题分支，将同一套 52.8s 时间轴重绘为当前 UI 的浅色蓝白白卡片风格；输出 `Bunker13-promo-light-1080p.mp4` 与 `Bunker13-promo-light-cover.jpg`。旧暗色版 `Bunker13-promo-1080p.mp4` 保留。
 - 2026-12-25 GitHub Pages：创建 `gh-pages` 分支，放入 `dist-online/index.html`、`favicon.svg`、`.nojekyll`；启用 Pages 从该分支发布，主地址 `https://lyr1c-666.github.io/Bunker13/`。BrewPage 留作镜像。
+- 2026-12-25 兼容性修正：识别头盔挂载耳机（`blocksHeadphones=true`）时，不再只看 `ConflictingItems`，还要求目标头盔的挂载槽接受该耳机。TW EXFIL Peltor ComTac V/VI 系列只配 EXFIL 头盔；RAC 只配 FAST MT / LZSh / TK Fast MT。无头盔时不再抽到头盔挂载耳机；兼容对 1686 → 1415。新增相关单测。
 
 ## 范围决定（2026-12-25）
 

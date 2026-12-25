@@ -3,7 +3,7 @@ import { CHALLENGES } from '../data/challenges';
 import { PENALTIES, drawPenalties } from '../data/penalties';
 import { STYLES, STYLE_MAP } from '../data/styles';
 import { decodeResult, encodeResult, normalizeCodeInput } from './code';
-import { HELMET_HEADSET_COMPAT, compatibleHeadsetIds, filterCompatibleHeadsets, isHeadsetCompatible } from './compat';
+import { HELMET_HEADSET_COMPAT, compatibleHeadsetIds, filterCompatibleHeadsets, isHeadsetCompatible, isMountedHeadset } from './compat';
 import { drawLoadout, getStylePools, routeFeasible, validateDraw } from './draw';
 import { ITEMS } from './items';
 import type { DrawResult } from './types';
@@ -140,6 +140,23 @@ describe('dataset and dossiers', () => {
     }
   });
 
+  it('mounts helmet headsets only on helmets that accept them', () => {
+    const helmets = ITEMS.filter(i => i.pool === 'helmet');
+    const exfilHelmets = helmets.filter(h => h.name.includes('Team Wendy EXFIL'));
+    const exfilHeadsets = ITEMS.filter(i => i.pool === 'headset' && i.name.includes('TW EXFIL'));
+    expect(exfilHeadsets.length).toBeGreaterThan(0);
+    for (const headset of exfilHeadsets) {
+      expect(isMountedHeadset(headset)).toBe(true);
+      const compatible = helmets.filter(h => isHeadsetCompatible(h, headset)).map(h => h.id).sort();
+      expect(compatible).toEqual(exfilHelmets.map(h => h.id).sort());
+    }
+
+    const rac = ITEMS.find(i => i.pool === 'headset' && i.shortName === 'RAC')!;
+    expect(isMountedHeadset(rac)).toBe(true);
+    const racHelmets = helmets.filter(h => isHeadsetCompatible(h, rac)).map(h => h.shortName).sort();
+    expect(racHelmets).toEqual(['FAST MT', 'FAST MT', 'LZSh', 'TK Fast MT'].sort());
+  });
+
   it('never draws an incompatible helmet/headset pair', () => {
     for (const style of STYLES) {
       for (let i = 0; i < 400; i++) {
@@ -156,6 +173,16 @@ describe('dataset and dossiers', () => {
         } else {
           expect(headset).not.toBeNull();
         }
+      }
+    }
+  });
+
+  it('does not draw helmet-mounted headphones when no helmet is worn', () => {
+    for (let i = 0; i < 600; i++) {
+      const result = drawLoadout({ styleId: 'thunder', rng: rng32(i + 1) });
+      if (result.loadout.helmet === null) {
+        expect(result.loadout.headset).not.toBeNull();
+        expect(isMountedHeadset(result.loadout.headset!)).toBe(false);
       }
     }
   });

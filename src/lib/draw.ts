@@ -1,6 +1,6 @@
 import { CHALLENGES, type Challenge } from '../data/challenges';
 import { STYLES, STYLE_MAP, type StyleDef } from '../data/styles';
-import { filterCompatibleHeadsets, isHeadsetCompatible } from './compat';
+import { filterCompatibleHeadsets } from './compat';
 import { ITEMS } from './items';
 import type { Item, Loadout, Route } from './types';
 
@@ -157,7 +157,7 @@ export function validateDraw(result: { styleId: string; route: Route; loadout: L
   const headset = result.loadout.headset;
   if (headset) {
     if (!p.headset.some(x => x.id === headset.id)) return false;
-    if (result.loadout.helmet && !isHeadsetCompatible(result.loadout.helmet, headset)) return false;
+    if (filterCompatibleHeadsets(result.loadout.helmet, [headset]).length === 0) return false;
   } else {
     // Missing headset is legal only when the drawn helmet cannot wear any allowed headset.
     if (!result.loadout.helmet) return false;
